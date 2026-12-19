@@ -1,0 +1,21 @@
+QUET TRUYEN OCR - HUONG DAN
+
+1. Giai nen tep ZIP.
+2. Tai thu muc nay len mot hosting HTTPS nhu Vercel (huong dan tung buoc se duoc cung cap trong ChatGPT).
+3. Mo dia chi website bang Chrome tren Android.
+4. Chon menu ba cham > Cai dat ung dung / Them vao man hinh chinh.
+5. Lan dau su dung can Internet de tai thu vien OCR va bo ngon ngu tieng Viet.
+
+Su dung:
+- Mo camera: chup sach giay hoac man hinh thiet bi khac.
+- Chon anh: chon anh chup man hinh da co.
+- Nhan Nhan dien va ghep chu.
+- Kiem tra sua loi trong khung van ban.
+- Nhan Xuat file DOCX.
+
+Luu y:
+- Du lieu OCR duoc luu trong localStorage cua trinh duyet tren thiet bi.
+- Xoa du lieu trinh duyet co the lam mat ban van ban chua xuat.
+- Hay xuat DOCX thuong xuyen de sao luu.
+- Camera va cai dat PWA can website HTTPS.
+- OCR khong dam bao chinh xac tuyet doi; can doc lai va sua loi.

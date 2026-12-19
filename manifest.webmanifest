@@ -1,0 +1,10 @@
+{
+  "name": "Quét Truyện OCR",
+  "short_name": "Quét Truyện",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#173b63",
+  "description": "Quét chữ tiếng Việt và xuất DOCX",
+  "icons": []
+}

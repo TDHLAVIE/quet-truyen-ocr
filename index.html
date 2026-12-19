@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b63">
+<meta name="description" content="Quét chữ tiếng Việt bằng camera hoặc ảnh, ghép văn bản và xuất DOCX.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Quét Truyện OCR</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#182433;background:#f3f6fa}
+*{box-sizing:border-box}body{margin:0}header{background:#173b63;color:white;padding:20px 16px 18px}
+header h1{font-size:22px;margin:0 0 5px}header p{margin:0;color:#d8e7f7;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px 12px 36px}
+.card{background:white;border:1px solid #dce4ed;border-radius:16px;padding:15px;margin:0 0 13px;box-shadow:0 2px 8px #173b630b}
+h2{font-size:17px;margin:0 0 10px}.muted{color:#617184;font-size:13px;line-height:1.5}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button,.filebtn{border:0;border-radius:11px;padding:12px 13px;font-size:14px;font-weight:650;background:#e8eef6;color:#173b63;cursor:pointer;text-align:center;display:block}
+button.primary{background:#1769aa;color:white}.wide{width:100%;margin-top:9px}
+input[type=file]{display:none}
+textarea{width:100%;min-height:260px;border:1px solid #cbd6e2;border-radius:11px;padding:12px;font:14px/1.55 system-ui;resize:vertical;color:#182433}
+#preview{width:100%;max-height:240px;object-fit:contain;background:#edf1f5;border-radius:10px;display:none;margin-top:10px}
+.status{font-size:13px;line-height:1.5;padding:9px 11px;border-radius:9px;background:#eef4fa;color:#23415f;margin-top:10px;white-space:pre-wrap}
+.progress{height:7px;background:#e4eaf0;border-radius:10px;overflow:hidden;margin-top:8px}.bar{height:100%;width:0;background:#1680c4;transition:width .2s}
+.small{font-size:12px}.counter{font-variant-numeric:tabular-nums;color:#617184;font-size:12px}
+button:disabled{opacity:.45;cursor:not-allowed}
+footer{text-align:center;color:#758397;font-size:12px;padding:5px 15px 25px}
+@media(max-width:380px){.actions{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>📖 Quét Truyện OCR</h1><p>Quét chữ tiếng Việt · Ghép nội dung · Xuất Word DOCX</p></header>
+<main>
+<section class="card">
+<h2>1. Thêm trang cần nhận diện</h2>
+<p class="muted">Dùng camera để chụp sách/màn hình khác, hoặc chọn ảnh chụp màn hình có sẵn trong điện thoại. Mỗi ảnh sẽ được nhận diện rồi nối vào cuối văn bản.</p>
+<div class="actions">
+<label class="filebtn primary" for="cameraInput">📷 Mở camera</label>
+<label class="filebtn" for="imageInput">🖼️ Chọn ảnh</label>
+</div>
+<input id="cameraInput" type="file" accept="image/*" capture="environment">
+<input id="imageInput" type="file" accept="image/*" multiple>
+<img id="preview" alt="Ảnh đang xử lý">
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="status" id="status">Sẵn sàng. Hãy thêm ảnh để bắt đầu.</div>
+<button class="primary wide" id="recognizeBtn" disabled>Nhận diện và ghép chữ</button>
+</section>
+<section class="card">
+<h2>2. Văn bản đã ghép</h2>
+<div class="counter" id="counter">0 ký tự · 0 ảnh đã xử lý</div>
+<p class="muted">Bạn có thể chạm vào khung bên dưới để sửa lỗi OCR. Nội dung được lưu tự động trên trình duyệt của điện thoại này.</p>
+<textarea id="text" placeholder="Nội dung nhận diện sẽ xuất hiện ở đây..."></textarea>
+<div class="actions" style="margin-top:9px">
+<button id="undoBtn">↶ Hoàn tác lần quét</button>
+<button id="clearBtn">Xóa toàn bộ</button>
+</div>
+</section>
+<section class="card">
+<h2>3. Xuất file Word</h2>
+<p class="muted">Tải toàn bộ nội dung trong khung văn bản thành một file .docx có thể mở bằng Microsoft Word hoặc WPS Office.</p>
+<button class="primary wide" id="exportBtn">⬇️ Xuất file DOCX</button>
+</section>
+<section class="card">
+<h2>Cách sử dụng trên Android</h2>
+<ol class="muted" style="padding-left:20px">
+<li>Nhấn <b>Mở camera</b> để chụp trang giấy/màn hình khác, hoặc <b>Chọn ảnh</b> để lấy ảnh chụp màn hình.</li>
+<li>Nhấn <b>Nhận diện và ghép chữ</b>. Chờ OCR hoàn tất.</li>
+<li>Lặp lại với trang tiếp theo. Chữ mới được nối phía dưới.</li>
+<li>Sửa lỗi nếu cần, rồi nhấn <b>Xuất file DOCX</b>.</li>
+<li>Để cài như ứng dụng: mở trang đã triển khai bằng Chrome → menu ⋮ → <b>Thêm vào màn hình chính</b> hoặc <b>Cài đặt ứng dụng</b>.</li>
+</ol>
+<p class="muted"><b>Lưu ý:</b> OCR phụ thuộc độ nét, ánh sáng và bố cục ảnh. Nên chụp thẳng, đủ sáng, mỗi ảnh chỉ chứa một trang. Ảnh nhiều cột hoặc chữ quá nhỏ có thể nhận diện sai.</p>
+</section>
+</main>
+<footer>Quét Truyện OCR · Xử lý trên thiết bị · Không tự gửi ảnh lên máy chủ</footer>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let selectedFiles=[], worker=null, processed=0, previousText='';
+const STORAGE_KEY='quet-truyen-ocr-text-v1', COUNT_KEY='quet-truyen-ocr-count-v1';
+function setStatus(s){$('status').textContent=s}
+function updateCounter(){
+ $('counter').textContent=`${$('text').value.length.toLocaleString('vi-VN')} ký tự · ${processed} ảnh đã xử lý`;
+}
+function save(){try{localStorage.setItem(STORAGE_KEY,$('text').value);localStorage.setItem(COUNT_KEY,String(processed));}catch(e){setStatus('Không thể lưu tự động: bộ nhớ trình duyệt có thể đã đầy. Hãy xuất DOCX để sao lưu.');}updateCounter();}
+try{$('text').value=localStorage.getItem(STORAGE_KEY)||'';processed=Number(localStorage.getItem(COUNT_KEY)||0);}catch(e){}
+updateCounter(); $('text').addEventListener('input',save);
+function receiveFiles(files){
+ selectedFiles=[...files].filter(f=>f.type.startsWith('image/'));
+ $('recognizeBtn').disabled=!selectedFiles.length;
+ if(selectedFiles.length===1){$('preview').src=URL.createObjectURL(selectedFiles[0]);$('preview').style.display='block';}
+ else {$('preview').style.display='none';}
+ setStatus(selectedFiles.length?`Đã chọn ${selectedFiles.length} ảnh. Nhấn “Nhận diện và ghép chữ”.`:'Chưa chọn ảnh.');
+}
+$('cameraInput').addEventListener('change',e=>receiveFiles(e.target.files));
+$('imageInput').addEventListener('change',e=>receiveFiles(e.target.files));
+async function getWorker(){
+ if(worker)return worker;
+ if(!window.Tesseract)throw new Error('Không tải được thư viện OCR. Kiểm tra Internet rồi tải lại trang.');
+ setStatus('Đang tải bộ nhận diện tiếng Việt lần đầu. Vui lòng chờ...');
+ worker=await Tesseract.createWorker('vie',1,{logger:m=>{
+   if(m.status==='recognizing text'){$('bar').style.width=Math.round((m.progress||0)*100)+'%';}
+ }});
+ return worker;
+}
+$('recognizeBtn').addEventListener('click',async()=>{
+ if(!selectedFiles.length)return;
+ $('recognizeBtn').disabled=true; previousText=$('text').value;
+ try{
+  const w=await getWorker();
+  for(let i=0;i<selectedFiles.length;i++){
+   setStatus(`Đang nhận diện ảnh ${i+1}/${selectedFiles.length}...`);
+   const result=await w.recognize(selectedFiles[i]);
+   const clean=(result.data.text||'').replace(/\r/g,'').replace(/[ \t]+\n/g,'\n').trim();
+   if(clean){$('text').value+=($('text').value.trim()?'\n\n':'')+clean;processed++;}
+   save();
+  }
+  setStatus(`Hoàn tất ${selectedFiles.length} ảnh. Hãy kiểm tra và sửa lỗi nhận diện nếu có.`);
+  selectedFiles=[];$('cameraInput').value='';$('imageInput').value='';$('preview').style.display='none';$('bar').style.width='100%';
+ }catch(e){setStatus('Có lỗi: '+(e.message||e));}
+ finally{$('recognizeBtn').disabled=!selectedFiles.length;}
+});
+$('undoBtn').addEventListener('click',()=>{
+ if(!previousText && !$('text').value)return;
+ $('text').value=previousText;processed=Math.max(0,processed-1);save();setStatus('Đã khôi phục nội dung trước lần quét gần nhất.');
+});
+$('clearBtn').addEventListener('click',()=>{
+ if(!confirm('Xóa toàn bộ văn bản đã ghép trên thiết bị này?'))return;
+ $('text').value='';processed=0;previousText='';save();setStatus('Đã xóa nội dung.');
+});
+$('exportBtn').addEventListener('click',async()=>{
+ const content=$('text').value.trim();if(!content){setStatus('Chưa có văn bản để xuất.');return;}
+ if(!window.docx){setStatus('Không tải được thư viện tạo DOCX. Hãy kiểm tra Internet và thử lại.');return;}
+ try{
+  const {Document,Packer,Paragraph,TextRun}=docx;
+  const paragraphs=content.split(/\n/).map(line=>new Paragraph({children:[new TextRun({text:line||' '})],spacing:{after:100}}));
+  const document=new Document({sections:[{properties:{page:{margin:{top:900,right:900,bottom:900,left:900}}},children:paragraphs}]});
+  const blob=await Packer.toBlob(document);
+  const url=URL.createObjectURL(blob),a=documentCreateLink(url);
+  a.download='Van_ban_quet_truyen.docx';a.click();URL.revokeObjectURL(url);
+  setStatus('Đã tạo file DOCX. Kiểm tra thư mục Tệp đã tải xuống trên điện thoại.');
+ }catch(e){setStatus('Không xuất được DOCX: '+(e.message||e));}
+});
+function documentCreateLink(url){const a=document.createElement('a');a.href=url;document.body.appendChild(a);return a;}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
